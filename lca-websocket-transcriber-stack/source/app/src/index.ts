@@ -68,7 +68,7 @@ server.register(websocket);
 
 // Setup preHandler hook to authenticate 
 server.addHook('preHandler', async (request, reply) => {
-    if (!request.url.includes('health')) { 
+    if (request.url.split('?')[0] !== '/health/check') { 
         server.log.debug(`[AUTH]: [${request.socket.remoteAddress}] - Received preHandler hook for authentication. Calling jwtVerifier to authenticate. URI: <${request.url}>, Headers: ${JSON.stringify(request.headers)}`);
     
         await jwtVerifier(request, reply);
